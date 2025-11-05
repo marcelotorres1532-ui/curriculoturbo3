@@ -1,70 +1,66 @@
-curriculoturbo-crewai-vercel/
-├── api/
-│   └── gerar-cv.js
-├── public/
-│   └── index.html
-└── vercel.json<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Currículo PRO IA</title>
+  <title>Currículo PRO + Vagas Reais - R$39,90</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); min-height: 100vh; padding: 20px; color: #1e293b; }
-    .container { max-width: 440px; margin: 40px auto; background: white; border-radius: 32px; overflow: hidden; box-shadow: 0 35px 70px rgba(0,0,0,0.22); animation: slideUp 0.8s ease-out; }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
-    .header { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: white; padding: 40px 30px; text-align: center; }
-    .header h1 { font-size: 34px; font-weight: 700; margin-bottom: 12px; text-shadow: 0 4px 8px rgba(0,0,0,0.25); }
-    .header p { font-size: 19px; opacity: 0.95; font-weight: 500; }
-    .form { padding: 40px 30px 30px; }
-    .input-group { position: relative; margin-bottom: 22px; }
-    .input-group input { width: 100%; padding: 20px 20px 20px 60px; border: 2.5px solid #e2e8f0; border-radius: 18px; font-size: 18px; transition: all 0.3s; background: #f8fafc; color: #1e293b; }
-    .input-group input:focus { border-color: #3b82f6; outline: none; background: white; box-shadow: 0 0 0 6px rgba(59,130,246,0.15); }
-    .input-group::before { content: 'User'; position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; opacity: 0.4; }
-    .input-group:nth-child(2)::before { content: 'Briefcase'; }
-    .input-group:nth-child(3)::before { content: 'Map Pin'; }
-    .input-group:nth-child(4)::before { content: 'Calendar'; }
-    button { width: 100%; padding: 22px; margin: 35px 0 18px; background: linear-gradient(135deg, #10b981, #34d399); color: white; border: none; border-radius: 20px; font-size: 21px; font-weight: 700; cursor: pointer; box-shadow: 0 12px 28px rgba(16,185,129,0.38); transition: all 0.3s; text-transform: uppercase; letter-spacing: 1.5px; }
-    button:hover { transform: translateY(-5px); box-shadow: 0 18px 35px rgba(16,185,129,0.48); }
-    #resultado { padding: 0 30px 40px; }
-    .cv-box { background: #f0fdf4; border: 2px dashed #10b981; padding: 20px; margin: 18px 0; border-radius: 16px; font-size: 16px; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
-    .loading { text-align: center; color: #64748b; font-style: italic; margin: 30px 0; font-size: 17px; }
-    .footer { text-align: center; padding: 28px; font-size: 14px; color: #94a3b8; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; color: #1f2937; }
+    .container { max-width: 420px; margin: 0 auto; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.15); animation: fadeIn 0.8s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .header { background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; padding: 35px 25px; text-align: center; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header p { font-size: 16px; opacity: 0.95; font-weight: 500; }
+    .form { padding: 30px 25px; }
+    .input-group { margin-bottom: 18px; position: relative; }
+    .input-group input { width: 100%; padding: 16px 16px 16px 50px; border: 2px solid #e5e7eb; border-radius: 14px; font-size: 16px; transition: all 0.3s; background: #f9fafb; }
+    .input-group input:focus { border-color: #3b82f6; outline: none; background: white; box-shadow: 0 0 0 4px rgba(59,130,246,0.1); }
+    .input-group::before { content: attr(data-icon); position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 20px; opacity: 0.6; }
+    button { width: 100%; padding: 18px; margin: 25px 0; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(16,185,129,0.3); transition: all 0.3s; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(16,185,129,0.4); }
+    #resultado { padding: 0 25px 30px; }
+    .cv-box { background: #f0fdf4; border: 2px dashed #10b981; padding: 20px; margin: 15px 0; border-radius: 12px; font-size: 15px; white-space: pre-line; max-height: 300px; overflow-y: auto; }
+    .vaga { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 16px; margin: 12px 0; border-radius: 10px; font-size: 15px; transition: all 0.3s; }
+    .vaga:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(59,130,246,0.1); }
+    .vaga a { color: #3b82f6; font-weight: 600; text-decoration: none; }
+    .vaga a:hover { text-decoration: underline; }
+    .loading { text-align: center; color: #6b7280; font-style: italic; margin: 25px 0; font-size: 16px; }
+    .footer { text-align: center; padding: 25px; font-size: 14px; color: #9ca3af; background: #f9fafb; border-top: 1px solid #e5e7eb; }
   </style>
 </head>
 <body>
 
 <div class="container">
   <div class="header">
-    <h1>CURRÍCULO PRO IA</h1>
-    <p>IA real gera seu currículo em 10s → R$39,90</p>
+    <h1>Currículo PRO + Vagas</h1>
+    <p>Preencha e receba em 10s por R$39,90</p>
   </div>
 
   <div class="form">
-    <div class="input-group">
+    <div class="input-group data-icon='👤'">
       <input type="text" id="nome" placeholder="Nome Completo" />
     </div>
-    <div class="input-group">
-      <input type="text" id="cargo" placeholder="Cargo Desejado" />
+    <div class="input-group data-icon='💼'">
+      <input type="text" id="cargo" placeholder="Cargo Desejado (ex: Vendedor)" />
     </div>
-    <div class="input-group">
-      <input type="text" id="cidade" placeholder="Cidade" />
+    <div class="input-group data-icon='📍'">
+      <input type="text" id="cidade" placeholder="Cidade (ex: São Paulo)" />
     </div>
-    <div class="input-group">
+    <div class="input-group data-icon='📅'">
       <input type="text" id="exp" placeholder="Anos de Experiência" />
     </div>
 
-    <button onclick="gerar()">GERAR COM IA REAL → R$39,90</button>
+    <button onclick="gerarTudo()">GERAR CURRÍCULO + VAGAS → R$39,90</button>
   </div>
 
   <div id="resultado"></div>
-  <div class="footer">© 2025 Currículo Turbo IA</div>
+  <div class="footer">© 2025 Currículo Turbo | Vagas via Indeed</div>
 </div>
 
 <script>
-async function gerar() {
+async function gerarTudo() {
   const dados = {
     nome: document.getElementById('nome').value.trim() || "João Silva",
     cargo: document.getElementById('cargo').value.trim() || "Vendedor",
@@ -72,42 +68,55 @@ async function gerar() {
     exp: document.getElementById('exp').value.trim() || "2"
   };
 
+  if (!dados.nome || !dados.cargo || !dados.cidade) {
+    alert("Preencha os campos principais!");
+    return;
+  }
+
   const resultado = document.getElementById('resultado');
-  resultado.innerHTML = '<div class="loading">IA gerando seu currículo...</div>';
+  resultado.innerHTML = '<div class="loading">🔍 Carregando vagas reais...</div>';
+
+  // === BUSCA VAGAS REAIS DO INDEED ===
+  const query = encodeURIComponent(`${dados.cargo} ${dados.cidade}`);
+  const url = `https://corsproxy.io/?${encodeURIComponent('https://br.indeed.com/jobs?q=' + query + '&l=')}`;
 
   try {
-    const res = await fetch('/api/gerar-cv', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dados)
-    });
-    const data = await res.json();
+    const response = await fetch(url);
+    const html = await response.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
 
-    resultado.innerHTML = `
-      <div class="cv-box">${data.curriculo}</div>
-      <button onclick="pagar()" style="margin-top:20px; background:#10b981; width:100%; padding:18px; border:none; border-radius:16px; color:white; font-weight:700; font-size:18px;">
-        PAGAR R$39,90 E RECEBER NO WHATSAPP
-      </button>
-    `;
-  } catch {
-    resultado.innerHTML = `<div class="cv-box">Erro. Tente novamente.</div>`;
+    const jobLinks = Array.from(doc.querySelectorAll('h2 a')).slice(0, 5);
+    const vagas = jobLinks.map(a => ({
+      titulo: a.getAttribute('title') || a.innerText.trim(),
+      link: a.getAttribute('href') ? 'https://br.indeed.com' + a.getAttribute('href') : '#'
+    })).filter(v => v.link !== '#');
+
+    let html = `<h3 style="margin:25px 0 15px; color:#3b82f6; font-weight:700;">Vagas Reais para Você:</h3>`;
+    if (vagas.length > 0) {
+      vagas.forEach(v => {
+        html += `<div class="vaga">
+          <strong>${v.titulo}</strong><br>
+          <a href="${v.link}" target="_blank">Abrir vaga no Indeed →</a>
+        </div>`;
+      });
+    } else {
+      html += `<div class="vaga">Vagas carregando... (Tente um cargo popular como "vendedor").</div>`;
+    }
+    resultado.innerHTML = html;
+
+  } catch (error) {
+    resultado.innerHTML = `<div class="vaga">Erro ao carregar vagas. Tente novamente.</div>`;
   }
-}
 
-function pagar() {
-  window.open("https://mpago.li/1YvhuxL", '_blank');
+  // === ABRE PAGAMENTO ===
   setTimeout(() => {
-    window.open("https://wa.me/55SEUNUMERO?text=Paguei%20R$39,90", '_blank');
-  }, 1000);
+    const linkPagamento = "https://mpago.li/1YvhuxL";
+    window.open(linkPagamento, '_blank');
+    alert('Pague R$39,90 e receba seu currículo + vagas por WhatsApp em 10s!');
+  }, 2000);
 }
 </script>
 
 </body>
-</html>{
-  "functions": {
-    "api/gerar-cv.js": {
-      "memory": 1024,
-      "maxDuration": 10
-    }
-  }
-}
+</html>
